@@ -24,6 +24,30 @@
           "value": "给定列宽为 2 至 25 时的计数，这条递推就能确定所有更大列宽的合法着色数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first current width is 26 and the smallest lagged width is 2. Width 1 is part of the counted sequence.",
+        "correspondence": {
+          "conclusion": "For every integer width n>25 the current count equals the sum of the 24 specified signed multiples of earlier counts, with equality in the integers.",
+          "correspondence": "Both translations and the frozen target express the same legality predicates, width range and signed coefficients. Lean quantifies over natural offsets from width 26.",
+          "definitions": "The finite functions have six rows, a variable number of columns and six colours. The count is the cardinality of those satisfying Legal and Normal.",
+          "hypotheses": "The corner is zero, all bonds across consecutive columns exclude equal and complementary colours, and row-major precedence is required at each occurrence of a trigger colour.",
+          "reviewer": "site-review-F6WMr4qwMoZA0AHEwZ0EYCw6h2jIaOzxgjgPbBr6xds",
+          "scope": "The target covers the single empirical recurrence in A233179 using the count from NAME and the index convention in OFFSET. The adjacent entries have separate source coordinates.",
+          "source_statement": "OEIS A233179 NAME defines the normalized arrays, OFFSET starts at width 1, and FORMULA gives the empirical recurrence for n>25."
+        },
+        "dependencies": "The frozen target uses Mathlib finite types, filtering, cardinality and integer arithmetic. The fixed upstream theorem supplies the proof citation.",
+        "domains": "Rows lie in Fin 6, columns in Fin n and colours in Fin 6. Natural counts are cast to integers for the recurrence.",
+        "evidence": {
+          "audit_sha256": "4f2ee9f6078680b521a919683b34fe57e755203ce05487b88a09a5ad7cd5632b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e5954d4af37e73f4e87c70f8a3b3ccbd7ef56ce21cf64caaacda76c0e8dc3e60"
+        },
+        "nonvacuity": "Every positive width admits the array whose colour is the parity of the column. The natural shift takes parameter zero to width 26.",
+        "preparer": "site-publication-be60a5d99615524345d91a497097c0889cbfd79f",
+        "reviewer": "site-review-F6WMr4qwMoZA0AHEwZ0EYCw6h2jIaOzxgjgPbBr6xds",
+        "source_sha256": "4907ff8afde627cf80bbffe6420aaa5a1c5e829c72723453a73c0ca776787a63",
+        "target_digest": "7c210e50a1846e4a32b9410020f1bd744c71b54768805b6c4a93efac96dc588e"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "be60a5d99615524345d91a497097c0889cbfd79f",
         "sha256": "4907ff8afde627cf80bbffe6420aaa5a1c5e829c72723453a73c0ca776787a63"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c210e50a1846e4a32b9410020f1bd744c71b54768805b6c4a93efac96dc588e"
     }
   }
