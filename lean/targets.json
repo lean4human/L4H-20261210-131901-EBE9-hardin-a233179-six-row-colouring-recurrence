@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131901-EBE9-hardin-a233179-six-row-colouring-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $a(n)$ count the $6\\times n$ arrays $A$ with entries in $\\{0,1,2,3,4,5\\}$ satisfying the following conditions.\n\n- The top-left entry is $A(0,0)=0$.\n- For consecutive columns $j,j+1$ and rows $r,s$ with $|r-s|\\le 1$, the entries $A(r,j)$ and $A(s,j+1)$ are distinct and their sum is different from $5$. Pairs within a single column have no adjacency restriction.\n- In row-major order, with rank $rn+j$ for cell $(r,j)$, each occurrence of $2$, $3$, or $4$ has an earlier $1$, and each occurrence of $3$ has an earlier $2$. Colours may be absent.\n\nIs Hardin’s empirical recurrence valid for every integer $n>25$? The equality is taken in $\\mathbb{Z}$.\n\n$$a(n)=\\sum_{k=1}^{24}c_k\\,a(n-k).$$\n\n| Lag $k$ | Coefficient $c_k$ |\n| --- | --- |\n| $1$ | $448$ |\n| $2$ | $421888$ |\n| $3$ | $-95682560$ |\n| $4$ | $-48586817536$ |\n| $5$ | $7696581394432$ |\n| $6$ | $2219020623282176$ |\n| $7$ | $-331924968239529984$ |\n| $8$ | $-45544058606667694080$ |\n| $9$ | $7676565708838105251840$ |\n| $10$ | $384720682715267981115392$ |\n| $11$ | $-90389119748153097756606464$ |\n| $12$ | $-732939612340266155036901376$ |\n| $13$ | $559176850836005482125888323584$ |\n| $14$ | $-7028965514623047698676841447424$ |\n| $15$ | $-1887473560557987165955670813966336$ |\n| $16$ | $44169859058027396737075939400220672$ |\n| $17$ | $3500683050361467360162023730212503552$ |\n| $18$ | $-101555160700421718306247628235154128896$ |\n| $19$ | $-3466958920006006825501354764976208740352$ |\n| $20$ | $108207134224866861549607317549181730553856$ |\n| $21$ | $1701156622829501613469275506203267231121408$ |\n| $22$ | $-52659376845749069097884147249280994259238912$ |\n| $23$ | $-315694924216699133847365011797178367569035264$ |\n| $24$ | $9366312983382861719445001674512311832511774720$ |",
+          "title": "Hardin’s six-row six-colour recurrence (OEIS A233179)",
+          "value": "With the counts for widths 2 through 25, the recurrence determines the number of allowed colourings at every larger width."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，记 $a(n)$ 为满足下列条件的 $6\\times n$ 数组 $A$ 的个数，数组元素取自 $\\{0,1,2,3,4,5\\}$。\n\n- 左上角元素满足 $A(0,0)=0$。\n- 对相邻两列 $j,j+1$ 以及满足 $|r-s|\\le 1$ 的行 $r,s$，元素 $A(r,j)$ 和 $A(s,j+1)$ 必须互不相同，且两者之和不能为 $5$。同一列内的元素对不受此相邻限制。\n- 按逐行顺序排列单元格，$(r,j)$ 的序号为 $rn+j$。每个 $2$、$3$ 或 $4$ 的前面都须出现过 $1$，每个 $3$ 的前面还须出现过 $2$。允许某些颜色不出现。\n\nHardin 给出的经验递推是否对每个整数 $n>25$ 都成立？等式在 $\\mathbb{Z}$ 中计算。\n\n$$a(n)=\\sum_{k=1}^{24}c_k\\,a(n-k).$$\n\n| 滞后阶数 $k$ | 系数 $c_k$ |\n| --- | --- |\n| $1$ | $448$ |\n| $2$ | $421888$ |\n| $3$ | $-95682560$ |\n| $4$ | $-48586817536$ |\n| $5$ | $7696581394432$ |\n| $6$ | $2219020623282176$ |\n| $7$ | $-331924968239529984$ |\n| $8$ | $-45544058606667694080$ |\n| $9$ | $7676565708838105251840$ |\n| $10$ | $384720682715267981115392$ |\n| $11$ | $-90389119748153097756606464$ |\n| $12$ | $-732939612340266155036901376$ |\n| $13$ | $559176850836005482125888323584$ |\n| $14$ | $-7028965514623047698676841447424$ |\n| $15$ | $-1887473560557987165955670813966336$ |\n| $16$ | $44169859058027396737075939400220672$ |\n| $17$ | $3500683050361467360162023730212503552$ |\n| $18$ | $-101555160700421718306247628235154128896$ |\n| $19$ | $-3466958920006006825501354764976208740352$ |\n| $20$ | $108207134224866861549607317549181730553856$ |\n| $21$ | $1701156622829501613469275506203267231121408$ |\n| $22$ | $-52659376845749069097884147249280994259238912$ |\n| $23$ | $-315694924216699133847365011797178367569035264$ |\n| $24$ | $9366312983382861719445001674512311832511774720$ |",
+          "title": "Hardin 的六行六色计数递推（OEIS A233179）",
+          "value": "给定列宽为 2 至 25 时的计数，这条递推就能确定所有更大列宽的合法着色数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233179, FORMULA (%F), the line beginning “Empirical: a(n) = 448*a(n-1)” and ending “for n>25”. NAME (%N) defines the arrays and OFFSET (%O) starts the sequence at 1.",
+        "path": "README.md",
+        "prior_credit": "Hardin’s OEIS entry lists the recurrence as empirical. TrureTuring proves it for all indices $n>25$ in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233179Ladder.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "be60a5d99615524345d91a497097c0889cbfd79f",
+        "sha256": "4907ff8afde627cf80bbffe6420aaa5a1c5e829c72723453a73c0ca776787a63"
+      },
+      "state": "preparing",
+      "target_digest": "7c210e50a1846e4a32b9410020f1bd744c71b54768805b6c4a93efac96dc588e"
+    }
+  }
 }
