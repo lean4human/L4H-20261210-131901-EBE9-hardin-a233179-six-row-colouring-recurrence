@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean defines width zero as well. Its column-zero condition has no witness. The recurrence uses widths of at least two.",
+      "clause": "array-domain-and-count",
+      "conclusion": "Each array that passes the filter contributes one to the cardinality of the finite set.",
+      "definitions": "Fin 6 × Fin n gives the row and column indices. The codomain Fin 6 gives the six colours.",
+      "dependencies": "Mathlib supplies Fin, finite enumeration of functions and cardinality. The filter uses the target’s Legal predicate.",
+      "hypotheses": "The filter tests legality of each array. The positive-width sequence starts at index 1 as recorded in OFFSET.",
+      "nonvacuity": "The array whose colour is the parity of its column meets all legality conditions at every positive width.",
+      "quantifiers": "For each positive width, every function on the specified finite product is a candidate array.",
+      "scope_and_credit": "Hardin’s OEIS NAME defines the arrays. The fixed TrureTuring ladder declaration uses the same count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width one the only column is the required column. At width zero the existential has no witness.",
+      "clause": "fixed-top-left",
+      "conclusion": "The witness column has value zero and ensures that the upper-left array entry equals zero.",
+      "definitions": "For positive width, Fin n has a unique element with value zero. Row zero is the first row of Fin 6.",
+      "dependencies": "The condition uses the natural-valued index of an element of Fin n and colour zero in Fin 6.",
+      "hypotheses": "Membership in the filtered count requires the top-left equality as an explicit conjunct.",
+      "nonvacuity": "The column-parity array has zero in column zero throughout and satisfies the required corner condition.",
+      "quantifiers": "Every counted array has a column of index zero whose entry in row zero is zero.",
+      "scope_and_credit": "The corner condition is in Hardin’s NAME and is retained by the upstream literal count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last column cannot be a left endpoint. There are no bonds at width one. Each bond spans two columns.",
+      "clause": "cross-column-bonds",
+      "conclusion": "The colour values at each selected pair of cells must differ and their natural-number sum must be unequal to five.",
+      "definitions": "The two row inequalities are equivalent to absolute row difference at most one and include horizontal and both diagonal bonds.",
+      "dependencies": "Natural-number addition of the representatives of colours in Fin 6 implements the forbidden complement from NAME.",
+      "hypotheses": "The successor guard places both endpoints in the array. The row guard restricts the test to the specified bonds.",
+      "nonvacuity": "Column parity gives the colours zero and one at the endpoints of every bond. Their sum is one and they are distinct.",
+      "quantifiers": "Lean quantifies over each column with an in-bounds successor and all ordered pairs of the six rows.",
+      "scope_and_credit": "Hardin’s NAME lists the horizontal, diagonal and antidiagonal exclusions. The frozen target retains all three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell has no earlier witness. An absent trigger colour leaves its implication satisfied.",
+      "clause": "row-major-normalization",
+      "conclusion": "The two implications enforce the precedence rules for every occurrence, with both applying to each occurrence of colour three.",
+      "definitions": "The natural number r*n+j orders cells first by row and then by column, with row and column starting at zero.",
+      "dependencies": "Both witnesses must be cells of the same array. Strict natural-number comparison enforces the ordering.",
+      "hypotheses": "A cell of colour 2, 3 or 4 triggers the colour-1 condition. A cell of colour 3 also triggers the colour-2 condition.",
+      "nonvacuity": "Column parity uses only colours zero and one, which satisfies the normalization at each positive width.",
+      "quantifiers": "For every cell, each applicable colour implication has its own earlier witness of strictly lower rank.",
+      "scope_and_credit": "Hardin specifies row-major order in NAME. The archived statement echo explicitly permits absent colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero, the current width is 26 and the largest lag uses width 2. Widths 0 and 1 arise in no term.",
+      "clause": "width-quantifier",
+      "conclusion": "The resulting domain is exactly widths 26 and above. It includes the first recurrence instance at width 26.",
+      "definitions": "The actual width is m+26. The Lean binder named n serves as the natural parameter m in the translations.",
+      "dependencies": "The index correspondence uses natural-number addition and the positive-width convention recorded by OFFSET.",
+      "hypotheses": "The threshold n>25 from FORMULA is encoded by shifting the quantified natural-number parameter.",
+      "nonvacuity": "The natural parameter zero is available, and each integer width at least 26 has a unique natural parameter.",
+      "quantifiers": "The source uses every integer width above 25. Lean quantifies over every natural parameter including zero.",
+      "scope_and_credit": "Hardin’s FORMULA states the threshold. The fixed upstream result uses the same shift and includes the base case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first equality uses current width 26 and earlier widths from 25 through 2. Width 1 lies outside these terms.",
+      "clause": "signed-recurrence",
+      "conclusion": "The frozen proposition asserts the displayed equality. All 24 signed coefficients and offsets match the OEIS FORMULA.",
+      "definitions": "At lag k the coefficient is c_k from the table. Every count is cast from a natural number to an integer.",
+      "dependencies": "The equality uses the finite count definition with integer casts. The upstream theorem gives the proof once the two counts are identified.",
+      "hypotheses": "Each count uses the legality predicate from NAME. The recurrence has no additional initial-value or colour-occurrence hypotheses.",
+      "nonvacuity": "The equality is an obligation at width 26 and every later width, and all counts in each instance have positive widths.",
+      "quantifiers": "At each width above 25 the equality relates the current count and the earlier counts at all 24 fixed lags.",
+      "scope_and_credit": "Hardin’s OEIS entry supplies the empirical formula. TrureTuring’s fixed declaration proves its full index range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e5954d4af37e73f4e87c70f8a3b3ccbd7ef56ce21cf64caaacda76c0e8dc3e60",
+  "repository": "lean4human/L4H-20261210-131901-EBE9-hardin-a233179-six-row-colouring-recurrence",
+  "reviewer_operation": "site-review-F6WMr4qwMoZA0AHEwZ0EYCw6h2jIaOzxgjgPbBr6xds",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A233179 defines the array in NAME, gives its starting index in OFFSET and states a single empirical recurrence in FORMULA. The frozen clauses cover the domain, count, top-left condition, every cross-column adjacency direction, row-major precedence, exact width threshold and all 24 signed terms. The example arrays and finite data illustrate the count. The cross-references lead to separate entries.",
+  "source_digest": "4907ff8afde627cf80bbffe6420aaa5a1c5e829c72723453a73c0ca776787a63",
+  "target_id": "proposition"
+}
